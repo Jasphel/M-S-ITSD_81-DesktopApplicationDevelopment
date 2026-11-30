@@ -5,4 +5,5 @@
   <Project Path="EquipmentBorrowing.Domain/EquipmentBorrowing.Domain.csproj" />
   <Project Path="EquipmentBorrowing.Infrastructure/EquipmentBorrowing.Infrastructure.csproj" />
   <Project Path="EquipmentBorrowing.Desktop/EquipmentBorrowing.Desktop.csproj" />
+  <Project Path="EquipmentBorrowing.Tests/EquipmentBorrowing.Tests.csproj" />
 </Solution>

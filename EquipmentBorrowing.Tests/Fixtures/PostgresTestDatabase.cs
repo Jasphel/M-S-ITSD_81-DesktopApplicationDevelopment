@@ -46,7 +46,11 @@ public static class PostgresTestDatabase
             await db.Database.MigrateAsync();
 
             await db.Database.ExecuteSqlRawAsync(
-                """TRUNCATE TABLE "Borrowings", "Equipment", "Students" RESTART IDENTITY CASCADE;""");
+                """
+                DELETE FROM "Borrowings";
+                DELETE FROM "Equipment";
+                DELETE FROM "Students";
+                """);
 
             await db.Students.AddRangeAsync(Lab6FixtureData.CreateStudents());
             await db.Equipment.AddRangeAsync(Lab6FixtureData.CreateEquipment());
@@ -81,7 +85,11 @@ public static class PostgresTestDatabase
             await db.Database.MigrateAsync();
 
             await db.Database.ExecuteSqlRawAsync(
-                """TRUNCATE TABLE "Borrowings", "Equipment", "Students" RESTART IDENTITY CASCADE;""");
+                """
+                DELETE FROM "Borrowings";
+                DELETE FROM "Equipment";
+                DELETE FROM "Students";
+                """);
 
             NpgsqlConnection.ClearAllPools();
         }

@@ -1,10 +1,3 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Xunit;
 
-namespace EquipmentBorrowing.Tests.Fixtures
-{
-    internal class TestCollectionConfig
-    {
-    }
-}
+[assembly: CollectionBehavior(DisableTestParallelization = true, MaxParallelThreads = 1)]
