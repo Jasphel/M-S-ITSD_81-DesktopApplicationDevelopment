@@ -472,3 +472,41 @@ The Lab 5 API project is `EquipmentBorrowing.Api`. It hosts versioned endpoints 
 Routes currently mapped: students list/detail/create/update/eligibility/history; equipment list/detail/create/update/history; borrowing list/detail/create/return; and multi-item checkout. Success and error payloads are JSON. The API is independently hostable and does not start Avalonia.
 
 See `docs/Lab5-Execution-Record.md` for baseline, continuity, traceability, and acceptance-test status. This source snapshot has no `lab5-submitted` tag because the work and acceptance evidence are not yet complete.
+
+## Lab 6: Automated Integration Testing & Verification
+
+### 1. Isolated PostgreSQL Test Database Setup
+The automated test suite (`EquipmentBorrowing.Tests`) executes real HTTP requests against `EquipmentBorrowing.Api` via `WebApplicationFactory` and verifies persistence using fresh `BorrowingDbContext` connections against an isolated PostgreSQL test database.
+
+> **Safety Guard:** `PostgresTestDatabase` enforces that the configured connection string contains `"Test"` (e.g., `EquipmentBorrowingDb_Lab6_Test`) so tests never reset or wipe a development/production database.
+
+Set `EBS_CONNECTION_STRING` in your terminal session before running the tests or API:
+
+```powershell
+$env:EBS_CONNECTION_STRING = "Host=localhost;Port=5432;Database=EquipmentBorrowingDb_Lab6_Test;Username=postgres;Password=<your-local-password>"
+```
+
+### 2. Running the Automated Test Suite
+Run all 25 xUnit automated tests (`TC6-U01`–`TC6-U16` and `TC6-E01`–`TC6-E08`):
+
+```powershell
+dotnet test EquipmentBorrowing.Tests/EquipmentBorrowing.Tests.csproj
+```
+
+To run only the edge-case and failure tests (`TC6-E01`–`TC6-E08`):
+
+```powershell
+dotnet test EquipmentBorrowing.Tests/EquipmentBorrowing.Tests.csproj --filter "FullyQualifiedName~TC6_E0"
+```
+
+### 3. Running the API and Desktop Client Together
+`EquipmentBorrowing.Desktop` targets `http://localhost:5000` (configured in `EquipmentBorrowing.Desktop/App.axaml.cs`). Start the API explicitly on port `5000`:
+
+```powershell
+dotnet run --project EquipmentBorrowing.Api/EquipmentBorrowing.Api.csproj --urls "http://localhost:5000"
+```
+
+Then launch `EquipmentBorrowing.Desktop` (`dotnet run --project EquipmentBorrowing.Desktop/EquipmentBorrowing.Desktop.csproj` or `F5` in Visual Studio).
+
+### 4. Lab 6 Verification Documentation
+- Full implementation baseline record, requirements traceability matrix (`UC-01`–`UC-09`, `UC-12`–`UC-16`), API contract coverage (`API-01`–`API-16`), test execution record, and defect evidence are documented in [`docs/Lab6-Execution-and-Traceability.md`](docs/Lab6-Execution-and-Traceability.md).
